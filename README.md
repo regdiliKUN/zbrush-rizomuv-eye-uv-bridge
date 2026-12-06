@@ -20,7 +20,7 @@
 
 ## 下载和使用
 
-1. 到 [Releases](../../releases) 下载 `RizomUV眼贴桥接器-v*.zip`，解压到任意文件夹（路径可以有中文）。
+1. 到 [Releases](../../releases) 下载 `RizomUV-EyeBridge-v*.zip`，解压到任意文件夹（路径可以有中文）。
 2. 双击 `RizomUV眼贴桥接器.exe`。第一次什么都不用填：
    - 导出文件夹默认 `C:\ZBrushExport`；
    - RizomUV 2024.1 会自动找到（查安装登记、常见位置；找不到时会让你选一次文件夹，之后记住）。
