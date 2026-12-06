@@ -1,0 +1,5 @@
+
+  这个文件夹不是完整的 RizomUV 2024.1
+  （需要同时有 rizomuv.exe、python.exe、python310.dll 和 RizomUVLink 文件夹）。
+
+  请重新拖一次，或者直接按回车关闭。

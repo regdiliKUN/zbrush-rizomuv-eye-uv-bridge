@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZBrush → RizomUV 自动桥接 · 使用说明</title>
+<style>
+:root{
+  --ink:#1b1f24; --dim:#606a76; --line:#e3e7ec; --bg:#f3f5f7;
+  --card:#fff; --pri:#0b63ce; --pri2:#0a54ad;
+  --ok:#0f8a4f; --okbg:#e7f6ee; --bad:#c0362c; --badbg:#fdeceb;
+  --warn:#8a5a00; --warnbg:#fdf4e3;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:15px/1.75 "Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 72px}
+
+/* ---------- 第一屏：只做一件事 ---------- */
+.hero{
+  background:linear-gradient(160deg,#0b63ce,#0a4f9e 70%);
+  border-radius:16px; padding:34px 34px 30px; color:#fff;
+  box-shadow:0 10px 28px rgba(11,99,206,.24);
+}
+.hero .kicker{font-size:13px;letter-spacing:.14em;opacity:.82;margin-bottom:10px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.35;font-weight:700}
+.hero p{margin:0 0 22px;font-size:15px;opacity:.93;max-width:640px}
+.btnfile{
+  display:inline-block; background:#fff; color:#0a4f9e;
+  font:700 17px/1 "Microsoft YaHei",sans-serif;
+  padding:17px 26px; border-radius:11px; text-decoration:none;
+  box-shadow:0 4px 0 rgba(0,0,0,.16);
+}
+.btnfile .num{font-size:20px;margin-right:8px}
+.hero .after{margin-top:16px;font-size:13px;opacity:.8}
+
+/* ---------- 卡片 ---------- */
+section{background:var(--card);border:1px solid var(--line);border-radius:13px;
+  padding:22px 24px;margin-top:18px}
+h2{font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:9px}
+h2 .n{display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:7px;background:#e8f0fb;color:#0b63ce;
+  font-size:13px;font-weight:700;flex:0 0 auto}
+h3{font-size:14px;margin:20px 0 8px;color:var(--dim);font-weight:600;
+  letter-spacing:.04em}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:5px 0}
+code{background:#eef1f4;border-radius:4px;padding:1px 6px;
+  font:13px/1.5 Consolas,monospace}
+pre{background:#1d2127;color:#d9dde3;border-radius:9px;padding:14px 16px;
+  font:12.5px/1.65 Consolas,monospace;overflow-x:auto;margin:10px 0}
+pre .c{color:#7f8b99}
+
+/* ---------- 表格 ---------- */
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);
+  vertical-align:top}
+th{color:var(--dim);font-weight:600;font-size:13px;background:#fafbfc}
+
+/* ---------- 提示块 ---------- */
+.note{border-radius:9px;padding:13px 16px;margin:12px 0;font-size:14px}
+.note b{font-weight:700}
+.ok{background:var(--okbg);color:#0b5c37}
+.bad{background:var(--badbg);color:#8c2820}
+.warn{background:var(--warnbg);color:var(--warn)}
+.note code{background:rgba(0,0,0,.06)}
+
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px}
+.step{background:#eef3fa;border:1px solid #d5e2f4;color:#12447f;
+  border-radius:8px;padding:7px 12px;font-size:13.5px}
+.arrow{color:#9bb0c9;font-size:15px}
+.foot{margin-top:26px;color:var(--dim);font-size:12.5px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ 第一屏 ============ -->
+  <div class="hero">
+    <div class="kicker">ZBrush → RizomUV 自动桥接</div>
+    <h1>在 ZBrush 里导出 OBJ，剩下的交给它</h1>
+    <p>把遮罩提取好的眼贴导出成 OBJ 放进指定文件夹，它会自动交给 RizomUV
+       展开 UV、整齐放进 0–1 方框（UDIM 1001），并检查有没有拉伸变形。</p>
+    <a class="btnfile" href="#"><span class="num">①</span>双击桌面上的「RizomUV 眼贴桥接器」</a>
+    <div class="after">会打开一个窗口，自动处理马上开始。关掉这个窗口就停止（它打开的 RizomUV 也会一起关）。
+      桌面快捷方式上点右键 →「打开文件所在的位置」，就能找到程序本体 <code>RizomUV眼贴桥接器.exe</code>。</div>
+  </div>
+
+  <!-- ============ 它做什么 ============ -->
+  <section>
+    <h2><span class="n">1</span>它替你做了什么</h2>
+    <div class="flow">
+      <span class="step">ZBrush 导出 OBJ</span><span class="arrow">→</span>
+      <span class="step">检测导出完成</span><span class="arrow">→</span>
+      <span class="step">RizomUV 展开</span><span class="arrow">→</span>
+      <span class="step">优化</span><span class="arrow">→</span>
+      <span class="step">排进 1001</span><span class="arrow">→</span>
+      <span class="step">拉伸验收</span><span class="arrow">→</span>
+      <span class="step">窗口显示结果</span>
+    </div>
+    <p style="margin-top:14px">它<strong>不</strong>做这些：不替你画遮罩、不改 ZBrush 工程、
+      不装 ZBrush 插件按钮、不覆盖你的原始 OBJ。</p>
+    <div class="note warn">
+      <b>导出前留意：</b>ZBrush 导出面板里如果有 <code>Txr</code> 按钮，先把它<strong>关掉</strong>。
+      开着它导出的 OBJ 会带上从头部继承来的旧 UV；关掉它，导出的就是不带 UV 的干净模型，正是这里需要的。
+    </div>
+  </section>
+
+  <!-- ============ 第一次用 ============ -->
+  <section>
+    <h2><span class="n">2</span>第一次用：先用示例试一下</h2>
+    <p>打开后<b>什么都不用填</b>：</p>
+    <ul>
+      <li>导出文件夹默认是 <code>C:\ZBrushExport</code>（窗口左边第 ② 步那一行）。</li>
+      <li>结果文件夹默认在软件旁边的 <code>bridge\out</code>（第 ③ 步那一行）。</li>
+      <li>RizomUV 2024.1 会自动找到，左下角会显示「已找到 ✓」。</li>
+    </ul>
+    <p>想先看看效果：点右边的 <b>「用示例眼贴试一下」</b>。它会放一个真实从 ZBrush 提取的眼贴进导出文件夹，
+       大约半分钟后，右边「处理结果」里出现「✓ 合格」，下面会用大白话说明结果。</p>
+    <p>想换文件夹：点第 ② 步或第 ③ 步那一行的 <b>「换一个…」</b>，选好立即生效。旁边的「打开」可以直接打开这个文件夹。</p>
+  </section>
+
+  <!-- ============ 日常 ============ -->
+  <section>
+    <h2><span class="n">3</span>日常怎么用（窗口左边的三步）</h2>
+    <ol>
+      <li>在 ZBrush 里用遮罩选出眼贴，点 <b>Tool › SubTool › Extract</b>，厚度 <b>Thick</b> 设成 0，再点 <b>Accept</b>。</li>
+      <li>在子工具列表里选中提取出来的眼贴，点 <b>Tool › Export</b>，存到第 ② 步的文件夹。</li>
+      <li>等十几秒（第一次要先打开 RizomUV，大约半分钟），到第 ③ 步的文件夹拿结果，文件名末尾带 <code>_RizomUV</code>。</li>
+    </ol>
+    <p>处理时 RizomUV 窗口会自动弹出来显示结果，不需要在里面操作。窗口顶上的状态条会一直告诉你现在在干什么
+       （「正在等你导出文件」「正在处理……」「已暂停」）。</p>
+    <div class="note ok">
+      <b>不用点任何按钮：</b>文件一导出完就会自动处理；同一个文件没改动的话只处理一次。
+      要暂时不处理，点状态条右边的「暂停自动处理」。
+    </div>
+  </section>
+
+  <!-- ============ 看结果 ============ -->
+  <section>
+    <h2><span class="n">4</span>怎么看结果</h2>
+    <p>右边「处理结果」里每一行是一次处理。<b>选中一行，下面会用大白话说明</b>：变形多大、UV 分成几块、有没有重叠，
+       以及结果文件在哪。双击一行（或点「打开结果所在文件夹」）就能找到结果文件。</p>
+    <table>
+      <tr><th style="width:120px">结果列</th><th>意思</th></tr>
+      <tr><td><b style="color:#128c50">✓ 合格</b></td><td>UV 已经展开并放进 0–1 方框，变形在合格标准以内，没有重叠和翻转。</td></tr>
+      <tr><td><b style="color:#c82d23">✗ 不合格</b></td><td>做出来了，但没达到合格标准（例如变形偏大）。结果文件仍然保留，可以打开看看。</td></tr>
+      <tr><td><b style="color:#c82d23">✗ 没成功</b></td><td>没做出来（例如文件是空的、RizomUV 中途关了）。</td></tr>
+    </table>
+    <p><b>「变形」列</b>：UV 上的形状比模型上被拉长了多少，0% 表示一点没变形。默认要求大部分区域（95%）不超过 20%，眼贴一般在 5% 以内。</p>
+    <p><b>眼贴被分成了好几块</b>是正常的：眼贴很弯时不剪开就铺不平，软件会自动剪开再展开，这样变形更小。</p>
+  </section>
+
+  <!-- ============ 失败 ============ -->
+  <section>
+    <h2><span class="n">5</span>不合格或没成功怎么办</h2>
+    <p>选中那一行，下面会写清楚<b>原因</b>和<b>怎么办</b>。改好后在 ZBrush 里重新导出（覆盖原来的文件），就会自动再处理一次。
+       文件没改动的话不会重复处理，所以不会一直报错。</p>
+    <p>原始 OBJ 始终原封不动留在导出文件夹里。需要给技术人员看时，点「查看详细日志」，再点「复制全部」。</p>
+    <div class="note bad">
+      <b>它不会骗你：</b>没达到标准就标「不合格」，并写明原因；不会把有问题的结果标成「合格」。
+    </div>
+    <h3>高级设置（右上角，一般不用改）</h3>
+    <table>
+      <tr><th style="width:250px">设置</th><th style="width:90px">默认</th><th>意思</th></tr>
+      <tr><td>大部分区域（95%）的变形不超过</td><td>20%</td><td>合格标准。数字越大越宽松。</td></tr>
+      <tr><td>几乎所有区域（99%）的变形不超过</td><td>50%</td><td>合格标准，管住少数变形特别大的地方。</td></tr>
+      <tr><td>被拉长一倍以上的面积不超过</td><td>0.5%</td><td>合格标准，严重变形的面积上限。</td></tr>
+      <tr><td>变形太大时自动剪开再展开</td><td>勾选</td><td>眼贴很弯时自动剪开，眼贴会分成几块但变形小很多。</td></tr>
+      <tr><td>展平精细度</td><td>20</td><td>越大越平整，但越慢。一般 10 到 50。</td></tr>
+      <tr><td>UV 块之间的空隙</td><td>0.004</td><td>约等于 2K 贴图上 8 个像素，防止贴图在两块之间串色。</td></tr>
+      <tr><td>离方框边缘的距离</td><td>0.004</td><td>约等于 2K 贴图上 8 个像素。</td></tr>
+      <tr><td>RizomUV 程序</td><td>自动</td><td>一般会自动找到 2024.1，只有换了安装位置才需要改。</td></tr>
+    </table>
+    <p>每一项在设置窗口里都有说明；改乱了点「恢复默认」。</p>
+    <div class="note warn">
+      <b>原理（可跳过）：</b>「变形」按每个三角形在 UV 上和模型上的形状差别来算，整体放大缩小不会改变它；
+      如果有人把 U、V 两个方向分别拉伸去填满方框，这个数会立刻变得很大，所以造不了假。
+    </div>
+  </section>
+
+  <!-- ============ 文件在哪 ============ -->
+  <section>
+    <h2><span class="n">6</span>文件和日志在哪</h2>
+<pre><span class="c">包目录\</span>
+  RizomUV眼贴桥接器.exe       <span class="c">← 入口（桌面快捷方式指向它）</span>
+  ① 双击这里启动桥接器.cmd   <span class="c">← 备用入口：用浏览器打开控制面板</span>
+  使用说明.html               <span class="c">← 本文</span>
+  bridge\                     <span class="c">← 源码</span>
+    bridge.py                 <span class="c">← 后台主程序（发现新文件 + 处理），窗口通过它工作</span>
+    app\                      <span class="c">← 窗口程序源码、图标和编译脚本</span>
+    sample\示例眼贴.obj        <span class="c">← 「用示例眼贴试一下」用的示例（真实从 ZBrush 提取）</span>
+    bridge_core.py            <span class="c">← 单个 OBJ 的处理流程</span>
+    rzpipeline.py             <span class="c">← RizomUV 会话封装</span>
+    uvmetrics.py              <span class="c">← UV 度量（拉伸/重叠/翻面）</span>
+  config.json                 <span class="c">← 你的设置（首次运行自动生成）</span>
+  state.json                  <span class="c">← 处理过的文件和任务历史</span>
+  logs\bridge-YYYYMMDD.log    <span class="c">← 运行日志</span>
+  logs\report-任务号.txt       <span class="c">← 每次处理的验收报告</span>
+  work\                       <span class="c">← 每次任务的暂存副本</span>
+  out\                        <span class="c">← 默认结果目录</span></pre>
+    <p style="margin-top:12px">想复现某次结果，打开对应的 <code>report-*.txt</code>，
+       里面有点数、面数、岛数、UV 范围、拉伸分位数、翻面和重叠。</p>
+  </section>
+
+  <!-- ============ 常见问题 ============ -->
+  <section>
+    <h2><span class="n">7</span>常见问题</h2>
+
+    <h3>提示「没有找到 RizomUV 2024.1」</h3>
+    <p>RizomUV 装在哪个盘都可以，启动器会自己找，也不用另装 Python。
+       如果还是找不到（例如用的是没有走安装程序的免安装版），把 RizomUV 2024.1 的文件夹
+       （里面有 <code>rizomuv.exe</code> 的那个）拖进提示窗口，再按回车。只要拖一次，以后会记住。</p>
+
+    <h3>双击了两次会怎样</h3>
+    <p>不会开出两个。已经开着时，再双击只会把那个窗口调到最前面。</p>
+
+    <h3>文件名或文件夹名里有中文</h3>
+    <p>可以。RizomUV 本身打不开中文路径，桥接器会先换到纯英文的暂存位置处理，再把结果放回你的结果目录。</p>
+
+    <h3>处理失败的文件会一直重试吗</h3>
+    <p>不会。失败的文件只处理一次；在 ZBrush 里重新导出（覆盖它）之后才会再处理。</p>
+
+    <h3>任务栏图标还是旧的</h3>
+    <p>Windows 会缓存程序图标，注销或重启一次电脑后就会显示新图标。</p>
+
+    <h3>想用浏览器看</h3>
+    <p>双击备用入口 <code>① 双击这里启动桥接器.cmd</code>，会在浏览器里打开同样功能的控制面板
+       （<code>http://127.0.0.1:8777/</code>）。两种入口不要同时开。</p>
+
+    <h3>RizomUV 窗口开了一堆</h3>
+    <p>不会。桥接器全程复用同一个 RizomUV 实例。如果 RizomUV 中途崩溃，
+       它会自动重启一个再重试当前文件，不会累积窗口。窗口程序万一意外退出，
+       它打开的后台和 RizomUV 也会被系统一起结束。</p>
+
+    <h3>能不能不开 RizomUV 界面？</h3>
+    <p>不能。2024.1 没有无界面（headless）能力，必须开窗口。
+       桥接器在哪台电脑上运行，窗口就开在哪台。</p>
+
+    <h3>会不会动我的原始文件</h3>
+    <p>不会。输入 OBJ 只被读取和复制到 <code>work\</code>，输出永远是另一个文件。</p>
+  </section>
+
+  <div class="foot">
+    ZBrush → RizomUV 眼贴自动桥接 · RizomUV 2024.1.63 / RizomUVLink 0.1.14
+  </div>
+</div>
+</body>
+</html>

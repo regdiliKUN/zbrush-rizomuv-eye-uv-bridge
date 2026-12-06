@@ -1,0 +1,12 @@
+# built program (published on the Releases page)
+*.exe
+
+# per-machine runtime data written next to bridge.py
+bridge/config.json
+bridge/state.json
+bridge/rizomuv_dir.txt
+bridge/logs/
+bridge/out/
+bridge/work/
+__pycache__/
+*.pyc
