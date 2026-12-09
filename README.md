@@ -91,8 +91,8 @@ python bridge\tests\gen_curved.py out_dir  &rem 生成强曲面测试件（半�
 A small Windows tool that watches a folder for OBJ eye patches exported from ZBrush, unwraps them with
 RizomUV 2024.1 (auto-cutting extra seams when a patch is too curved), packs them into the 0–1 UV tile
 with a single uniform scale, checks per-triangle stretch / overlaps / flips, and explains the result in
-plain Chinese. Requires your own RizomUV 2024.1 licence. MIT licensed.
+plain Chinese. Requires your own RizomUV 2024.1 licence. AGPL-3.0 licensed.
 
 ## 许可证
 
-[MIT](LICENSE)
+[AGPL-3.0](LICENSE)
