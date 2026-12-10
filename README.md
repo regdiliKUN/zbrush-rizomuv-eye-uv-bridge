@@ -1,3 +1,5 @@
+**简体中文** | [English](README.en.md) | [日本語](README.ja.md)
+
 <p align="center"><img src="docs/images/icon.png" width="120" alt="icon"></p>
 
 <h1 align="center">RizomUV 眼贴桥接器</h1>
