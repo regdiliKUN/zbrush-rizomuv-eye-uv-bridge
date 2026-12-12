@@ -2,9 +2,11 @@
 
 <p align="center"><img src="docs/images/icon.png" width="120" alt="icon"></p>
 
-<h1 align="center">RizomUV 目デカール・ブリッジ</h1>
+<h1 align="center">フィギュア用デカール自動 UV</h1>
 
-<p align="center">ZBrush で抽出した目のデカールを自動で UV 展開し、0–1 の枠（UDIM 1001）にきれいに収め、伸びや歪みがないかチェックします。</p>
+<p align="center">「手办水贴自动展UV」 · Figure Decal Auto UV · ZBrush → RizomUV 2024.1</p>
+
+<p align="center">ZBrush で抽出したフィギュア用の水転写デカール（目のデカールなど）を自動で UV 展開し、0–1 の枠（UDIM 1001）にきれいに収め、伸びや歪みがないかチェックします。</p>
 
 <p align="center"><img src="docs/images/main.png" width="860" alt="メイン画面"></p>
 
@@ -24,8 +26,8 @@ ZBrush から実際に抽出した両目のデカール（2.1 万頂点）で、
 
 ## ダウンロードと使い方
 
-1. [Releases](../../releases) から `RizomUV-EyeBridge-v*.zip` をダウンロードし、任意のフォルダに解凍します（パスに日本語が含まれていても構いません）。
-2. `RizomUV眼贴桥接器.exe` をダブルクリック。最初は何も入力しなくて大丈夫です：
+1. [Releases](../../releases) から `FigureDecalAutoUV-v*.zip` をダウンロードし、任意のフォルダに解凍します（パスに日本語が含まれていても構いません）。
+2. `手办水贴自动展UV.exe` をダブルクリック。最初は何も入力しなくて大丈夫です：
    - 書き出しフォルダの既定は `C:\ZBrushExport`
    - RizomUV 2024.1 は自動で見つけます（インストール情報やよくある場所を検索。見つからない場合は一度だけフォルダを選べば記憶されます）
 3. まず動作を見たいときは、右側の **「用示例眼贴试一下」**（サンプルの目デカールで試す）をクリック。30 秒ほどで結果が見られます。
@@ -54,8 +56,8 @@ ZBrush から実際に抽出した両目のデカール（2.1 万頂点）で、
 ## 構成
 
 ```
-RizomUV眼贴桥接器.exe        デスクトッププログラム（Releases で提供。自分でコンパイルも可、下記参照）
-① 双击这里启动桥接器.cmd     予備の入口：同じ機能のコントロールパネルをブラウザで開く
+手办水贴自动展UV.exe        デスクトッププログラム（Releases で提供。自分でコンパイルも可、下記参照）
+① 双击这里启动（浏览器版）.cmd     予備の入口：同じ機能のコントロールパネルをブラウザで開く
 使用说明.html / 使用说明（纯文本版）.md   使い方（中国語）
 bridge\
   bridge.py                  バックエンド：新しいファイルの検出、キュー、処理、記録（ローカル 127.0.0.1:8777）
@@ -72,10 +74,10 @@ bridge\
 Visual Studio は不要で、Windows 付属のコンパイラを使います：
 
 ```bat
-bridge\app\build.cmd "%CD%\RizomUV眼贴桥接器.exe"
+bridge\app\build.cmd "%CD%\手办水贴自动展UV.exe"
 ```
 
-引数なしの場合はパッケージのルートに `RizomUVBridge.exe` を出力します。アイコンは `bridge\app\make_icon.py` で生成します（Pillow が必要）。
+引数なしの場合はパッケージのルートに `FigureDecalAutoUV.exe` を出力します。アイコンは `bridge\app\make_icon.py` で生成します（Pillow が必要）。
 
 ## テスト
 
