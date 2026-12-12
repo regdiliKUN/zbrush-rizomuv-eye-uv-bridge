@@ -25,8 +25,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("手办水贴自动展UV")]
 [assembly: AssemblyProduct("手办水贴自动展UV")]
 [assembly: AssemblyDescription("ZBrush 手办水贴导出 OBJ 后自动用 RizomUV 2024.1 展开 UV 并放进 0-1 方框")]
-[assembly: AssemblyVersion("1.1.0.0")]
-[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.1.1.0")]
+[assembly: AssemblyFileVersion("1.1.1.0")]
 
 namespace FigureDecalAutoUV
 {

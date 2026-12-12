@@ -256,7 +256,7 @@ namespace FigureDecalAutoUV
             else if (m.Contains("启动即退出") || m.Contains("未监听") || m.Contains("握手失败") || m.Contains("可用 TCP 端口"))
             {
                 reason = "RizomUV 没能正常启动。";
-                todo = "先确认 RizomUV 2024.1 自己能正常打开（许可有效），然后在 ZBrush 里重新导出一次。";
+                todo = "先单独双击打开 RizomUV 2024.1，看它能不能正常打开（许可有效）。如果它自己打开也闪退，多半是显卡驱动太旧，或者是在远程桌面、虚拟机里用（RizomUV 需要显卡的 OpenGL 支持），要先解决这个。RizomUV 能正常打开后，在 ZBrush 里重新导出一次。";
             }
             else if (m.Contains("退出"))
             {
@@ -340,7 +340,10 @@ namespace FigureDecalAutoUV
                 reason = "展开后变形偏大：大部分区域约 " + PctText(Pct(Get(m, "p95"))) + "，超过了合格标准 " + PctText(limit) + "。";
             sb.Append("原因：").Append(reason).Append("\r\n\r\n");
             sb.Append("怎么办：").Append(todo).Append("\r\n");
-            sb.Append("改好后在 ZBrush 里重新导出（覆盖原来的文件），就会自动再处理一次；文件没变的话不会重复处理。\r\n");
+            if (todo.Contains("重新导出"))
+                sb.Append("（重新导出时覆盖原来的文件就行，会自动再处理一次；文件没变的话不会重复处理。）\r\n");
+            else
+                sb.Append("改好后在 ZBrush 里重新导出（覆盖原来的文件），就会自动再处理一次；文件没变的话不会重复处理。\r\n");
             if (k == 1 && !string.IsNullOrEmpty(outPath))
                 sb.Append("\r\n结果文件仍然保留着：").Append(Path.GetFileName(outPath)).Append("，可以打开看看。\r\n");
             sb.Append("\r\n技术信息：").Append(Str(Get(job, "message")));

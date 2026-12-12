@@ -28,6 +28,7 @@ A real pair of eye decals extracted from ZBrush (21,000 points) takes about 6–
 
 1. Download `FigureDecalAutoUV-v*.zip` from [Releases](../../releases) and unzip it to any folder (paths may contain non-ASCII characters).
 2. Double-click `手办水贴自动展UV.exe`. Nothing needs to be filled in the first time:
+   - If Windows shows "Windows protected your PC" the first time, click **More info** → **Run anyway**. The program has no paid code-signing certificate; this appears only once;
    - The export folder defaults to `C:\ZBrushExport`;
    - RizomUV 2024.1 is found automatically (via install records and common locations; if it can't be found you choose the folder once, and it is remembered).
 3. To see what it does first: click **"用示例眼贴试一下"** (Try the sample eye decal) on the right; you'll see the result in about half a minute.
