@@ -53,7 +53,7 @@ def _fail(r, stage, msg):
 _SEL = {"PrimType": "Edge", "WorkingSet": "Visible", "Select": True, "ResetBefore": True}
 CUT_RETRIES = 3
 # 切缝路径的单步超时（秒）。实测 RizomUV 崩溃后要等到超时才能发现（pyd 调用期间不释放 GIL，
-# 轮询进程的办法无效），桥接器默认 240 s 太久；眼贴规模（~3.7 万面）单步 < 3 s，60 s 留足余量。
+# 轮询进程的办法无效），后台默认 240 s 太久；眼贴规模（~3.7 万面）单步 < 3 s，60 s 留足余量。
 CUT_STEP_TIMEOUT = 60
 
 

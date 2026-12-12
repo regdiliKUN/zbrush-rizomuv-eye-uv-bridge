@@ -1,4 +1,4 @@
-﻿// RizomUV 眼贴桥接器 — 界面
+﻿// 手办水贴自动展UV（Figure Decal Auto UV）— 界面
 //
 // 设计原则（2026-12-05 按「第一次用、没看说明的人」重做）：
 //   主界面只放新手需要的东西：这是干什么的、三步用法、两个文件夹、一句话状态、处理结果。
@@ -20,7 +20,7 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace RizomUVEyeBridge
+namespace FigureDecalAutoUV
 {
     // ---------------------------------------------------------------- 颜色、字体、按钮、卡片
     static class Theme
@@ -216,12 +216,12 @@ namespace RizomUVEyeBridge
             if (m.Contains("拉伸"))
             {
                 reason = "展开后变形偏大，超过了合格标准。";
-                todo = "眼贴很弯时，请确认「高级设置」里「变形太大时自动剪开再展开」是勾选的；也可以在 ZBrush 里给眼贴多留一道缝再导出，或者在「高级设置」里放宽合格标准。";
+                todo = "水贴很弯时，请确认「高级设置」里「变形太大时自动剪开再展开」是勾选的；也可以在 ZBrush 里给水贴多留一道缝再导出，或者在「高级设置」里放宽合格标准。";
             }
             else if (m.Contains("翻面"))
             {
                 reason = "有一小块 UV 正反面颠倒了。";
-                todo = "通常是模型本身有折叠的面。在 ZBrush 里检查提取出的眼贴（Tool › Geometry › Mesh Integrity），修好后重新导出。";
+                todo = "通常是模型本身有折叠的面。在 ZBrush 里检查提取出的水贴（Tool › Geometry › Mesh Integrity），修好后重新导出。";
             }
             else if (m.Contains("重叠"))
             {
@@ -236,7 +236,7 @@ namespace RizomUVEyeBridge
             else if (m.Contains("没有面数据"))
             {
                 reason = "这个文件里没有模型面，可能导出了空的或者不对的子工具。";
-                todo = "在 ZBrush 的子工具列表里选中提取出的眼贴，再点 Tool › Export 导出。";
+                todo = "在 ZBrush 的子工具列表里选中提取出的水贴，再点 Tool › Export 导出。";
             }
             else if (m.Contains("解析失败"))
             {
@@ -266,12 +266,12 @@ namespace RizomUVEyeBridge
             else if (m.Contains("步骤") && m.Contains("失败"))
             {
                 reason = "RizomUV 处理超时，没有完成。";
-                todo = "模型可能太大或太复杂。重新导出再试；必要时在 ZBrush 里降低眼贴的面数。";
+                todo = "模型可能太大或太复杂。重新导出再试；必要时在 ZBrush 里降低水贴的面数。";
             }
             else if (m.Contains("bbox"))
             {
                 reason = "展开后的形状不正常（几乎是一条线或一个点）。";
-                todo = "检查导出的眼贴是不是完整的一片面，再重新导出。";
+                todo = "检查导出的水贴是不是完整的一片面，再重新导出。";
             }
             else if (m.Contains("未落入"))
             {
@@ -323,7 +323,7 @@ namespace RizomUVEyeBridge
                     int isl = (int)Num(Get(m, "islands_uv"));
                     int parts = (int)Num(Get(job, "parts"));
                     if (!string.IsNullOrEmpty(Get(job, "cut") as string))
-                        sb.Append("· 眼贴比较弯，已经自动剪开再展开，现在共 ").Append(isl).Append(" 块")
+                        sb.Append("· 水贴比较弯，已经自动剪开再展开，现在共 ").Append(isl).Append(" 块")
                           .Append(parts > 0 ? "（原来是 " + parts + " 片）" : "").Append("。这是正常的，变形因此更小。\r\n");
                     else
                         sb.Append("· UV 共 ").Append(isl).Append(" 块").Append(parts == isl ? "，和模型的片数一一对应" : "").Append("。\r\n");
@@ -381,7 +381,7 @@ namespace RizomUVEyeBridge
         readonly string pkgDir, bridgeDir, savedFile;
         readonly int port = 8777;
         BridgeApi api;
-        Process backend;          // 本窗口启动的 bridge.py；连到已开着的桥接器时为 null
+        Process backend;          // 本窗口启动的 bridge.py；连到已开着的后台时为 null
         string rizomDir;          // 启动后台用的 RizomUV 2024.1 文件夹
         int restarts;             // 后台意外退出后自动重启的次数
         System.Threading.Timer poller;
@@ -451,7 +451,7 @@ namespace RizomUVEyeBridge
             try { head.Logo = Image.FromStream(Assembly.GetExecutingAssembly().GetManifestResourceStream("logo.png")); } catch { }
             head.Controls.Add(new Label { Text = Program.Title, ForeColor = Color.White, BackColor = Color.Transparent, AutoSize = true,
                                           Font = Theme.B(16f), Location = new Point(94, 10) });
-            head.Controls.Add(new Label { Text = "把 ZBrush 里提取的眼贴自动展开 UV，整齐放进 0–1 方框，并检查有没有拉伸变形。",
+            head.Controls.Add(new Label { Text = "把 ZBrush 里提取的手办水贴（比如眼贴）自动展开 UV，整齐放进 0–1 方框，并检查有没有拉伸变形。",
                                           ForeColor = Color.FromArgb(200, 222, 236), BackColor = Color.Transparent, AutoSize = true,
                                           Font = Theme.F(10f), Location = new Point(97, 50) });
             var bHelp = Theme.Btn("使用帮助", 2);
@@ -508,11 +508,11 @@ namespace RizomUVEyeBridge
             var st = new Stack();
             Theme.Body(card).Controls.Add(st);
 
-            st.Add(StepTitle("① 在 ZBrush 里提取眼贴"));
-            st.Add(Theme.Text("用遮罩选出眼贴的范围，点 Tool › SubTool › Extract，把厚度 Thick 设成 0，再点 Accept。", 9.5f, Theme.Ink));
+            st.Add(StepTitle("① 在 ZBrush 里提取水贴"));
+            st.Add(Theme.Text("用遮罩选出水贴的范围，点 Tool › SubTool › Extract，把厚度 Thick 设成 0，再点 Accept。", 9.5f, Theme.Ink));
 
             st.Add(StepTitle("② 导出成 OBJ，存到这个文件夹"));
-            st.Add(Theme.Text("在子工具列表里选中提取出来的眼贴，点 Tool › Export，保存到：", 9.5f, Theme.Ink));
+            st.Add(Theme.Text("在子工具列表里选中提取出来的水贴，点 Tool › Export，保存到：", 9.5f, Theme.Ink));
             st.Add(FolderRow(out tIn, true));
             st.Add(Theme.Text("导出面板里如果有 Txr 按钮，先把它关掉（这样不会带上旧的 UV）。", 9f, Theme.Dim));
 
@@ -666,7 +666,7 @@ namespace RizomUVEyeBridge
             var owner = api.PortOwner();
             if (owner == "bridge")
             {
-                lblRizom.Text = "RizomUV：由已经在运行的桥接器管理";
+                lblRizom.Text = "RizomUV：由已经在运行的后台管理";
                 StartPolling();
                 return;
             }
@@ -839,7 +839,7 @@ namespace RizomUVEyeBridge
                 SetBanner("找不到导出文件夹", "「" + tIn.Text + "」不存在了。请在第 ② 步点「换一个…」选一个文件夹。", 3);
             else if (running)
                 SetBanner("正在等你导出文件",
-                          "在 ZBrush 里把眼贴导出成 OBJ，存到第 ② 步的文件夹，几秒后就会自动开始处理。"
+                          "在 ZBrush 里把水贴导出成 OBJ，存到第 ② 步的文件夹，几秒后就会自动开始处理。"
                           + (jobs.Count == 0 ? "第一次用？可以先点右边的「用示例眼贴试一下」。" : ""), 0);
             else
                 SetBanner("已暂停自动处理", "暂停期间导出的文件先不处理，点右边「继续自动处理」后会接着处理。", 2);
@@ -1073,7 +1073,7 @@ namespace RizomUVEyeBridge
             MinimumSize = new Size(600, 520);
 
             var st = new Stack { Padding = new Padding(22, 14, 22, 10), BackColor = Color.White };
-            st.Add(Theme.Text("这些设置决定「怎样算合格」和「怎么展开、怎么排」。默认值已经适合眼贴，不确定的话保持不变即可。", 9.5f, Theme.Dim));
+            st.Add(Theme.Text("这些设置决定「怎样算合格」和「怎么展开、怎么排」。默认值已经适合水贴，不确定的话保持不变即可。", 9.5f, Theme.Dim));
 
             Section(st, "合格标准");
             st.Add(Theme.Text("变形 = UV 上的形状比模型上被拉长了多少，0% 表示完全没变形。没达到标准的结果会标成「不合格」，文件仍会保留。", 9f, Theme.Dim));
@@ -1084,7 +1084,7 @@ namespace RizomUVEyeBridge
             Section(st, "展开方式");
             cCut = new CheckBox { Text = "变形太大时自动剪开再展开（推荐）", AutoSize = true, Checked = Plain.Get(cfg, "auto_cut") is bool && (bool)Plain.Get(cfg, "auto_cut"), Margin = new Padding(0, 4, 0, 0) };
             st.Add(cCut);
-            st.Add(Theme.Text("眼贴很弯时不剪开就铺不平。勾选后会自动在合适的地方剪开，眼贴可能分成好几块，但变形会小很多。", 9f, Theme.Dim));
+            st.Add(Theme.Text("水贴很弯时不剪开就铺不平。勾选后会自动在合适的地方剪开，水贴可能分成好几块，但变形会小很多。", 9f, Theme.Dim));
             nIter = Number(st, "展平精细度", "次", 1, 500, 0, 5, Plain.Num(Plain.Get(cfg, "optimize_iters")));
             st.Add(Theme.Text("数值越大越平整，但越慢。一般 10 到 50，默认 20。", 9f, Theme.Dim));
 
@@ -1261,17 +1261,17 @@ namespace RizomUVEyeBridge
         static readonly string[][] Faq =
         {
             new[] { "这个软件是做什么的？",
-                    "给 ZBrush 里提取出来的眼贴自动展 UV。你只要把眼贴导出成 OBJ，它会自动交给 RizomUV 展开、整齐放进 0–1 方框（也就是 UDIM 1001），再检查有没有拉伸变形，最后把带 UV 的 OBJ 放到结果文件夹。" },
+                    "给 ZBrush 里提取出来的水贴自动展 UV。你只要把水贴导出成 OBJ，它会自动交给 RizomUV 展开、整齐放进 0–1 方框（也就是 UDIM 1001），再检查有没有拉伸变形，最后把带 UV 的 OBJ 放到结果文件夹。" },
             new[] { "第一次怎么用？",
-                    "照主界面左边的三步做：① 在 ZBrush 里遮罩出眼贴，用 Tool › SubTool › Extract 提取（Thick 设成 0）；② 选中提取出的子工具，Tool › Export 导出 OBJ 到指定文件夹；③ 等十几秒，到结果文件夹拿文件。\n也可以先点「用示例眼贴试一下」，看看完整效果。" },
+                    "照主界面左边的三步做：① 在 ZBrush 里遮罩出水贴，用 Tool › SubTool › Extract 提取（Thick 设成 0）；② 选中提取出的子工具，Tool › Export 导出 OBJ 到指定文件夹；③ 等十几秒，到结果文件夹拿文件。\n也可以先点「用示例眼贴试一下」，看看完整效果。" },
             new[] { "怎么知道成功了？",
                     "右边「处理结果」里会多一行「✓ 合格」，结果文件夹里会多一个文件名带 _RizomUV 的 OBJ。选中那一行，下面会用大白话说明结果。" },
             new[] { "RizomUV 窗口弹出来了，要做什么吗？",
                     "不用。它是本软件自动打开的，用来展开 UV，并显示最新的结果。处理过程中请不要关它；万一关了，下一个文件会自动重新打开。" },
             new[] { "「变形」是什么意思？",
-                    "UV 上的形状比模型上被拉长了多少。0% 表示一点没变形。默认要求大部分区域（95%）不超过 20%，眼贴一般在 5% 以内。" },
-            new[] { "眼贴被分成了好几块，正常吗？",
-                    "正常。眼贴很弯时不剪开就铺不平，软件会自动剪开再展开，这样变形更小。不想剪开的话，在「高级设置」里取消「变形太大时自动剪开再展开」。" },
+                    "UV 上的形状比模型上被拉长了多少。0% 表示一点没变形。默认要求大部分区域（95%）不超过 20%，水贴一般在 5% 以内。" },
+            new[] { "水贴被分成了好几块，正常吗？",
+                    "正常。水贴很弯时不剪开就铺不平，软件会自动剪开再展开，这样变形更小。不想剪开的话，在「高级设置」里取消「变形太大时自动剪开再展开」。" },
             new[] { "显示「不合格」或「没成功」怎么办？",
                     "选中那一行，下面会写原因和建议。改好后在 ZBrush 里重新导出（覆盖原来的文件）就会自动再处理。文件没改动的话，不会重复处理。\n「不合格」是做出来了但没达到标准，结果文件仍保留；「没成功」是没做出来。" },
             new[] { "暂停自动处理是什么意思？",

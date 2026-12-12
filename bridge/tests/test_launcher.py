@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""启动器选路测试：不启动桥接器，也不碰注册表和真实安装。
+"""启动器选路测试：不启动后台，也不碰注册表和真实安装。
 
 把启动器复制到临时目录（路径里带空格、中文、括号、感叹号和 &），只把它查找的几个位置
 换成假的，再把最后的 start 换成 echo，看它选中哪一份。
@@ -13,7 +13,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(os.path.dirname(HERE))
-CMD = "① 双击这里启动桥接器.cmd"
+CMD = "① 双击这里启动（浏览器版）.cmd"
 VM = r"C:\RizomUV\2024.1"
 
 
@@ -115,7 +115,7 @@ def run(root, vm=None, reg=True, saved=None, stdin="\r\n", bridge=True):
     s = open(os.path.join(PKG, CMD), encoding="ascii", newline="").read()
     for a, b in ((VM, vm or r"C:\__none__"),
                  (r"%ProgramFiles%\Rizom Lab\RizomUV 2024.1", r"C:\__none2__"),
-                 ('start "RizomUV Bridge" ', "echo PICK ")):
+                 ('start "Figure Decal Auto UV" ', "echo PICK ")):
         assert a in s, a
         s = s.replace(a, b)
     if not reg:

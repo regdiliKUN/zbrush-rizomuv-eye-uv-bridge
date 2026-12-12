@@ -1,7 +1,7 @@
 @echo off
 rem ASCII only on purpose. Chinese text lives in bridge\launcher_msg.txt (UTF-8).
 setlocal disabledelayedexpansion
-title RizomUV Bridge Launcher
+title Figure Decal Auto UV (browser panel)
 set "HERE=%~dp0"
 set "SYS=%SystemRoot%\System32"
 set "SAVED=%HERE%bridge\rizomuv_dir.txt"
@@ -53,9 +53,9 @@ goto ASK
 >"%SAVED%" echo "%RZ%"
 
 :RUN
-echo Starting RizomUV Bridge...
+echo Starting Figure Decal Auto UV...
 echo   RizomUV: "%RZ%"
-start "RizomUV Bridge" "%RZ%\python.exe" "%HERE%bridge\bridge.py"
+start "Figure Decal Auto UV" "%RZ%\python.exe" "%HERE%bridge\bridge.py"
 exit /b 0
 
 rem --- print a UTF-8 text file ---

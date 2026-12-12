@@ -2,18 +2,20 @@
 
 <p align="center"><img src="docs/images/icon.png" width="120" alt="icon"></p>
 
-<h1 align="center">RizomUV 眼贴桥接器</h1>
+<h1 align="center">手办水贴自动展UV</h1>
 
-<p align="center">把 ZBrush 里提取的眼贴自动展开 UV，整齐放进 0–1 方框（UDIM 1001），并检查有没有拉伸变形。</p>
+<p align="center"><b>Figure Decal Auto UV</b> · ZBrush → RizomUV 2024.1</p>
+
+<p align="center">把 ZBrush 里提取的手办水贴（比如眼贴）自动展开 UV，整齐放进 0–1 方框（UDIM 1001），并检查有没有拉伸变形。</p>
 
 <p align="center"><img src="docs/images/main.png" width="860" alt="主界面"></p>
 
 ## 它做什么
 
-你在 ZBrush 里遮罩出眼贴、提取（Extract）、导出成 OBJ，存进一个文件夹。之后的事它都自动做完：
+你在 ZBrush 里遮罩出水贴、提取（Extract）、导出成 OBJ，存进一个文件夹。之后的事它都自动做完：
 
 1. 发现新导出的 OBJ（等文件写完才开始）；
-2. 交给 **RizomUV 2024.1** 展开 UV、优化，眼贴太弯铺不平时**自动剪开再展开**；
+2. 交给 **RizomUV 2024.1** 展开 UV、优化，水贴太弯铺不平时**自动剪开再展开**；
 3. 只用单一比例缩放把 UV 放进 0–1 方框，并在方框里排好（绝不把 U、V 分开拉伸去「填满方框」）；
 4. 逐个三角形检查拉伸变形、重叠、翻转，用大白话告诉你合不合格；不合格就照实标出来，不会冒充合格；
 5. 把带 UV 的 OBJ（文件名末尾带 `_RizomUV`）放进结果文件夹，原来的文件不动。
@@ -22,13 +24,13 @@
 
 ## 下载和使用
 
-1. 到 [Releases](../../releases) 下载 `RizomUV-EyeBridge-v*.zip`，解压到任意文件夹（路径可以有中文）。
-2. 双击 `RizomUV眼贴桥接器.exe`。第一次什么都不用填：
+1. 到 [Releases](../../releases) 下载 `FigureDecalAutoUV-v*.zip`，解压到任意文件夹（路径可以有中文）。
+2. 双击 `手办水贴自动展UV.exe`。第一次什么都不用填：
    - 导出文件夹默认 `C:\ZBrushExport`；
    - RizomUV 2024.1 会自动找到（查安装登记、常见位置；找不到时会让你选一次文件夹，之后记住）。
 3. 想先看看效果：点右边的 **「用示例眼贴试一下」**，大约半分钟就能看到结果。
 4. 日常就是窗口左边的三步：
-   - ① 在 ZBrush 里用遮罩选出眼贴，点 Tool › SubTool › Extract（Thick 设成 0），再点 Accept；
+   - ① 在 ZBrush 里用遮罩选出水贴，点 Tool › SubTool › Extract（Thick 设成 0），再点 Accept；
    - ② 选中提取出的子工具，点 Tool › Export，存到导出文件夹（导出面板里如果有 Txr 按钮，先关掉）；
    - ③ 等十几秒，到结果文件夹拿文件。
 
@@ -52,8 +54,8 @@
 ## 目录
 
 ```
-RizomUV眼贴桥接器.exe        桌面程序（Releases 里提供；也可以自己编译，见下）
-① 双击这里启动桥接器.cmd     备用入口：用浏览器打开同样功能的控制面板
+手办水贴自动展UV.exe          桌面程序（Releases 里提供；也可以自己编译，见下）
+① 双击这里启动（浏览器版）.cmd   备用入口：用浏览器打开同样功能的控制面板
 使用说明.html / 使用说明（纯文本版）.md
 bridge\
   bridge.py                  后台：发现新文件、排队、处理、记录（本机 127.0.0.1:8777）
@@ -70,10 +72,10 @@ bridge\
 不需要 Visual Studio，用 Windows 自带的编译器：
 
 ```bat
-bridge\app\build.cmd "%CD%\RizomUV眼贴桥接器.exe"
+bridge\app\build.cmd "%CD%\手办水贴自动展UV.exe"
 ```
 
-不带参数时输出到包体根目录的 `RizomUVBridge.exe`。图标由 `bridge\app\make_icon.py` 生成（需要 Pillow）。
+不带参数时输出到包体根目录的 `FigureDecalAutoUV.exe`。图标由 `bridge\app\make_icon.py` 生成（需要 Pillow）。
 
 ## 测试
 
@@ -90,8 +92,9 @@ python bridge\tests\gen_curved.py out_dir  &rem 生成强曲面测试件（半�
 
 ## English (short)
 
-A small Windows tool that watches a folder for OBJ eye patches exported from ZBrush, unwraps them with
-RizomUV 2024.1 (auto-cutting extra seams when a patch is too curved), packs them into the 0–1 UV tile
+Figure Decal Auto UV is a small Windows tool for figure (garage-kit) water-slide decals such as eyes.
+It watches a folder for decal OBJs exported from ZBrush, unwraps them with
+RizomUV 2024.1 (auto-cutting extra seams when a decal is too curved), packs them into the 0–1 UV tile
 with a single uniform scale, checks per-triangle stretch / overlaps / flips, and explains the result in
 plain Chinese. Requires your own RizomUV 2024.1 licence. AGPL-3.0 licensed.
 

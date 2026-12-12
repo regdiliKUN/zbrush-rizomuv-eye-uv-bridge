@@ -1,4 +1,4 @@
-﻿// RizomUV 眼贴桥接器 — 桌面窗口
+﻿// 手办水贴自动展UV（Figure Decal Auto UV）— 桌面窗口
 //
 // 本文件是底层：程序入口、找 RizomUV 2024.1、后台 bridge.py 的本机接口（127.0.0.1:8777）、进程兜底。
 // 界面在 BridgeUi.cs。展开、度量、验收仍全部在 bridge.py 里。
@@ -22,17 +22,17 @@ using System.Web.Script.Serialization;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("RizomUV 眼贴桥接器")]
-[assembly: AssemblyProduct("RizomUV 眼贴桥接器")]
-[assembly: AssemblyDescription("ZBrush 导出 OBJ 后自动用 RizomUV 2024.1 展开 UV 并排进 1001")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyTitle("手办水贴自动展UV")]
+[assembly: AssemblyProduct("手办水贴自动展UV")]
+[assembly: AssemblyDescription("ZBrush 手办水贴导出 OBJ 后自动用 RizomUV 2024.1 展开 UV 并放进 0-1 方框")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
 
-namespace RizomUVEyeBridge
+namespace FigureDecalAutoUV
 {
     static class Program
     {
-        public const string Title = "RizomUV 眼贴桥接器";
+        public const string Title = "手办水贴自动展UV";
 
         [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr h, int cmd);
         [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
@@ -57,7 +57,7 @@ namespace RizomUVEyeBridge
         static void Main()
         {
             bool first;
-            using (var mutex = new Mutex(true, "RizomUVEyeBridge.SingleInstance", out first))
+            using (var mutex = new Mutex(true, "FigureDecalAutoUV.SingleInstance", out first))
             {
                 if (!first)
                 {
@@ -96,7 +96,7 @@ namespace RizomUVEyeBridge
             catch { return false; }
         }
 
-        // 与「① 双击这里启动桥接器.cmd」相同的顺序和记忆文件
+        // 与「① 双击这里启动（浏览器版）.cmd」相同的顺序和记忆文件
         public static string Find(string savedFile)
         {
             var cands = new List<string>();

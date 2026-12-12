@@ -84,11 +84,11 @@ th{color:var(--dim);font-weight:600;font-size:13px;background:#fafbfc}
   <div class="hero">
     <div class="kicker">ZBrush → RizomUV 自动桥接</div>
     <h1>在 ZBrush 里导出 OBJ，剩下的交给它</h1>
-    <p>把遮罩提取好的眼贴导出成 OBJ 放进指定文件夹，它会自动交给 RizomUV
+    <p>把遮罩提取好的水贴导出成 OBJ 放进指定文件夹，它会自动交给 RizomUV
        展开 UV、整齐放进 0–1 方框（UDIM 1001），并检查有没有拉伸变形。</p>
-    <a class="btnfile" href="#"><span class="num">①</span>双击桌面上的「RizomUV 眼贴桥接器」</a>
+    <a class="btnfile" href="#"><span class="num">①</span>双击桌面上的「手办水贴自动展UV」</a>
     <div class="after">会打开一个窗口，自动处理马上开始。关掉这个窗口就停止（它打开的 RizomUV 也会一起关）。
-      桌面快捷方式上点右键 →「打开文件所在的位置」，就能找到程序本体 <code>RizomUV眼贴桥接器.exe</code>。</div>
+      桌面快捷方式上点右键 →「打开文件所在的位置」，就能找到程序本体 <code>手办水贴自动展UV.exe</code>。</div>
   </div>
 
   <!-- ============ 它做什么 ============ -->
@@ -120,7 +120,7 @@ th{color:var(--dim);font-weight:600;font-size:13px;background:#fafbfc}
       <li>结果文件夹默认在软件旁边的 <code>bridge\out</code>（第 ③ 步那一行）。</li>
       <li>RizomUV 2024.1 会自动找到，左下角会显示「已找到 ✓」。</li>
     </ul>
-    <p>想先看看效果：点右边的 <b>「用示例眼贴试一下」</b>。它会放一个真实从 ZBrush 提取的眼贴进导出文件夹，
+    <p>想先看看效果：点右边的 <b>「用示例眼贴试一下」</b>。它会放一个真实从 ZBrush 提取的水贴进导出文件夹，
        大约半分钟后，右边「处理结果」里出现「✓ 合格」，下面会用大白话说明结果。</p>
     <p>想换文件夹：点第 ② 步或第 ③ 步那一行的 <b>「换一个…」</b>，选好立即生效。旁边的「打开」可以直接打开这个文件夹。</p>
   </section>
@@ -129,8 +129,8 @@ th{color:var(--dim);font-weight:600;font-size:13px;background:#fafbfc}
   <section>
     <h2><span class="n">3</span>日常怎么用（窗口左边的三步）</h2>
     <ol>
-      <li>在 ZBrush 里用遮罩选出眼贴，点 <b>Tool › SubTool › Extract</b>，厚度 <b>Thick</b> 设成 0，再点 <b>Accept</b>。</li>
-      <li>在子工具列表里选中提取出来的眼贴，点 <b>Tool › Export</b>，存到第 ② 步的文件夹。</li>
+      <li>在 ZBrush 里用遮罩选出水贴，点 <b>Tool › SubTool › Extract</b>，厚度 <b>Thick</b> 设成 0，再点 <b>Accept</b>。</li>
+      <li>在子工具列表里选中提取出来的水贴，点 <b>Tool › Export</b>，存到第 ② 步的文件夹。</li>
       <li>等十几秒（第一次要先打开 RizomUV，大约半分钟），到第 ③ 步的文件夹拿结果，文件名末尾带 <code>_RizomUV</code>。</li>
     </ol>
     <p>处理时 RizomUV 窗口会自动弹出来显示结果，不需要在里面操作。窗口顶上的状态条会一直告诉你现在在干什么
@@ -152,8 +152,8 @@ th{color:var(--dim);font-weight:600;font-size:13px;background:#fafbfc}
       <tr><td><b style="color:#c82d23">✗ 不合格</b></td><td>做出来了，但没达到合格标准（例如变形偏大）。结果文件仍然保留，可以打开看看。</td></tr>
       <tr><td><b style="color:#c82d23">✗ 没成功</b></td><td>没做出来（例如文件是空的、RizomUV 中途关了）。</td></tr>
     </table>
-    <p><b>「变形」列</b>：UV 上的形状比模型上被拉长了多少，0% 表示一点没变形。默认要求大部分区域（95%）不超过 20%，眼贴一般在 5% 以内。</p>
-    <p><b>眼贴被分成了好几块</b>是正常的：眼贴很弯时不剪开就铺不平，软件会自动剪开再展开，这样变形更小。</p>
+    <p><b>「变形」列</b>：UV 上的形状比模型上被拉长了多少，0% 表示一点没变形。默认要求大部分区域（95%）不超过 20%，水贴一般在 5% 以内。</p>
+    <p><b>水贴被分成了好几块</b>是正常的：水贴很弯时不剪开就铺不平，软件会自动剪开再展开，这样变形更小。</p>
   </section>
 
   <!-- ============ 失败 ============ -->
@@ -171,7 +171,7 @@ th{color:var(--dim);font-weight:600;font-size:13px;background:#fafbfc}
       <tr><td>大部分区域（95%）的变形不超过</td><td>20%</td><td>合格标准。数字越大越宽松。</td></tr>
       <tr><td>几乎所有区域（99%）的变形不超过</td><td>50%</td><td>合格标准，管住少数变形特别大的地方。</td></tr>
       <tr><td>被拉长一倍以上的面积不超过</td><td>0.5%</td><td>合格标准，严重变形的面积上限。</td></tr>
-      <tr><td>变形太大时自动剪开再展开</td><td>勾选</td><td>眼贴很弯时自动剪开，眼贴会分成几块但变形小很多。</td></tr>
+      <tr><td>变形太大时自动剪开再展开</td><td>勾选</td><td>水贴很弯时自动剪开，水贴会分成几块但变形小很多。</td></tr>
       <tr><td>展平精细度</td><td>20</td><td>越大越平整，但越慢。一般 10 到 50。</td></tr>
       <tr><td>UV 块之间的空隙</td><td>0.004</td><td>约等于 2K 贴图上 8 个像素，防止贴图在两块之间串色。</td></tr>
       <tr><td>离方框边缘的距离</td><td>0.004</td><td>约等于 2K 贴图上 8 个像素。</td></tr>
@@ -188,8 +188,8 @@ th{color:var(--dim);font-weight:600;font-size:13px;background:#fafbfc}
   <section>
     <h2><span class="n">6</span>文件和日志在哪</h2>
 <pre><span class="c">包目录\</span>
-  RizomUV眼贴桥接器.exe       <span class="c">← 入口（桌面快捷方式指向它）</span>
-  ① 双击这里启动桥接器.cmd   <span class="c">← 备用入口：用浏览器打开控制面板</span>
+  手办水贴自动展UV.exe       <span class="c">← 入口（桌面快捷方式指向它）</span>
+  ① 双击这里启动（浏览器版）.cmd   <span class="c">← 备用入口：用浏览器打开控制面板</span>
   使用说明.html               <span class="c">← 本文</span>
   bridge\                     <span class="c">← 源码</span>
     bridge.py                 <span class="c">← 后台主程序（发现新文件 + 处理），窗口通过它工作</span>
@@ -221,7 +221,7 @@ th{color:var(--dim);font-weight:600;font-size:13px;background:#fafbfc}
     <p>不会开出两个。已经开着时，再双击只会把那个窗口调到最前面。</p>
 
     <h3>文件名或文件夹名里有中文</h3>
-    <p>可以。RizomUV 本身打不开中文路径，桥接器会先换到纯英文的暂存位置处理，再把结果放回你的结果目录。</p>
+    <p>可以。RizomUV 本身打不开中文路径，本软件会先换到纯英文的暂存位置处理，再把结果放回你的结果目录。</p>
 
     <h3>处理失败的文件会一直重试吗</h3>
     <p>不会。失败的文件只处理一次；在 ZBrush 里重新导出（覆盖它）之后才会再处理。</p>
@@ -230,24 +230,24 @@ th{color:var(--dim);font-weight:600;font-size:13px;background:#fafbfc}
     <p>Windows 会缓存程序图标，注销或重启一次电脑后就会显示新图标。</p>
 
     <h3>想用浏览器看</h3>
-    <p>双击备用入口 <code>① 双击这里启动桥接器.cmd</code>，会在浏览器里打开同样功能的控制面板
+    <p>双击备用入口 <code>① 双击这里启动（浏览器版）.cmd</code>，会在浏览器里打开同样功能的控制面板
        （<code>http://127.0.0.1:8777/</code>）。两种入口不要同时开。</p>
 
     <h3>RizomUV 窗口开了一堆</h3>
-    <p>不会。桥接器全程复用同一个 RizomUV 实例。如果 RizomUV 中途崩溃，
+    <p>不会。本软件全程复用同一个 RizomUV 实例。如果 RizomUV 中途崩溃，
        它会自动重启一个再重试当前文件，不会累积窗口。窗口程序万一意外退出，
        它打开的后台和 RizomUV 也会被系统一起结束。</p>
 
     <h3>能不能不开 RizomUV 界面？</h3>
     <p>不能。2024.1 没有无界面（headless）能力，必须开窗口。
-       桥接器在哪台电脑上运行，窗口就开在哪台。</p>
+       本软件在哪台电脑上运行，窗口就开在哪台。</p>
 
     <h3>会不会动我的原始文件</h3>
     <p>不会。输入 OBJ 只被读取和复制到 <code>work\</code>，输出永远是另一个文件。</p>
   </section>
 
   <div class="foot">
-    ZBrush → RizomUV 眼贴自动桥接 · RizomUV 2024.1.63 / RizomUVLink 0.1.14
+    ZBrush → RizomUV 水贴自动桥接 · RizomUV 2024.1.63 / RizomUVLink 0.1.14
   </div>
 </div>
 </body>

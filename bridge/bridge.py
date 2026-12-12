@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""bridge.py - ZBrush 导出 OBJ -> RizomUV 自动展开桥接器（后台常驻）
+"""bridge.py - ZBrush 导出 OBJ -> RizomUV 自动展开（手办水贴自动展UV 的后台，后台常驻）
 
 形态说明：本机 RizomUV 随附的 Python 3.10 未打包 tkinter（缺 Tcl/Tk），
 因此控制面板用标准库 http.server 起本地网页，不引入任何第三方依赖，
@@ -636,7 +636,7 @@ class Handler(BaseHTTPRequestHandler):
 def quit_bridge():
     time.sleep(0.3)
     BRIDGE.stop()
-    BRIDGE.log("桌面窗口已关闭，桥接器退出")
+    BRIDGE.log("桌面窗口已关闭，后台退出")
     s = BRIDGE.session
     if s:
         # 正常请 RizomUV 退出；它卡住时（例如刚出过错）最多等 6 秒，然后直接结束它
@@ -652,10 +652,10 @@ def quit_bridge():
 
 
 def port_owner(port):
-    """返回 "free" / "bridge"（桥接器已经开着）/ "other"（别的程序占用）。
+    """返回 "free" / "bridge"（后台已经开着）/ "other"（别的程序占用）。
 
     不能靠绑定失败来判断：HTTPServer 在 Windows 上允许两个进程绑同一端口，
-    重复双击会得到两个同时监听同一目录的桥接器。
+    重复双击会得到两个同时监听同一目录的后台。
     """
     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     s.settimeout(1.0)
@@ -687,7 +687,7 @@ def main():
     port = int(BRIDGE.cfg.get("ui_port") or 8777)
     owner = port_owner(port)
     if owner == "bridge":
-        print("桥接器已经开着，不用再启动一次，直接打开控制面板。", flush=True)
+        print("手办水贴自动展UV 已经开着，不用再启动一次，直接打开控制面板。", flush=True)
         if "--no-browser" not in sys.argv:
             webbrowser.open("http://127.0.0.1:%d/" % port)
         time.sleep(4)
@@ -734,6 +734,6 @@ if __name__ == "__main__":
         main()
     except Exception:
         traceback.print_exc()
-        print("\n桥接器启动失败，原因见上面最后一行。", flush=True)
+        print("\n手办水贴自动展UV 启动失败，原因见上面最后一行。", flush=True)
         pause_before_close()
         sys.exit(1)
